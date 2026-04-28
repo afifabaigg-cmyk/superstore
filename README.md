@@ -36,21 +36,6 @@ df.head()
 
 >>> df.head()
 
-&nbsp;  ï»¿row\_id        order\_id  order\_date   ship\_date  ...     sales quantity discount    profit
-
-0          1  CA-2016-152156   11/8/2016  11/11/2016  ...  261.9600        2     0.00   41.9136
-
-1          2  CA-2016-152156   11/8/2016  11/11/2016  ...  731.9400        3     0.00  219.5820
-
-2          3  CA-2016-138688   6/12/2016   6/16/2016  ...   14.6200        2     0.00    6.8714
-
-3          4  US-2015-108966  10/11/2015  10/18/2015  ...  957.5775        5     0.45 -383.0310
-
-4          5  US-2015-108966  10/11/2015  10/18/2015  ...   22.3680        2     0.20    2.5164
-
-
-
-
 
 \######### for data information 
 
@@ -89,7 +74,7 @@ sns.heatmap(df.isnull(), cbar=False, cmap='viridis')
 plt.title("Missing Values Heatmap")
 plt.show()
 
-5. Duplicate Rows
+# Duplicate Rows
 
 print("Duplicates:", df.duplicated().sum())
 
@@ -97,42 +82,41 @@ print("Duplicates:", df.duplicated().sum())
 
 df.drop_duplicates(inplace=True)
 
-
-6. (Import) Unique Values per Column
+# (Import) Unique Values per Column
 
 for col in df.columns:
     print(f"{col}: {df[col].nunique()} unique values")
 
-✅ Why Finding Unique Values Is Important
-1. Understand Data Type and Feature Nature
+# Why Finding Unique Values Is Important
+# 1. Understand Data Type and Feature Nature
 It tells you if a column is categorical, numerical, or possibly an ID.
 
 Few unique values → likely categorical (e.g., ship_mode)
 
 Many unique values → likely continuous (e.g., sales, profit)
 
-One unique value → useless (e.g., country in your case)
+One unique value → useless (e.g., country in my case)
 
-2. Identify Redundant or Useless Columns
+# 2. Identify Redundant or Useless Columns
 Columns with only one unique value carry no information and can be dropped.
 
 e.g., country with 1 unique value doesn’t help distinguish records.
 
-3. Detect Identifier Columns
+# 3. Detect Identifier Columns
 Columns with nearly as many unique values as rows are likely IDs (e.g., order_id, product_id, row_id).
 
 Not useful for modeling directly.
 
 Can be used for grouping or joining.
 
-4. Plan for Encoding
+# 4. Plan for Encoding
 Helps you decide whether to apply label encoding or one-hot encoding:
 
 Few unique categories → One-hot encoding (e.g., region, segment)
 
 Many → Consider grouping or using embeddings
 
-5. Detect High Cardinality Columns
+# 5. Detect High Cardinality Columns
 Columns like product_name with hundreds/thousands of unique values can:
 
 Slow down models
@@ -141,17 +125,17 @@ Overfit
 
 Require grouping (e.g., by category)
 
-6. Plan Visualizations
+# 6. Plan Visualizations
 You wouldn’t use a bar plot for 1000+ unique values, but it makes sense for columns with <20.
 
-📊 Example Impact:
-Column	Unique Values	Action
-segment	3	One-hot encode, good for modeling
-profit	7287	Numerical, use for regression
-country	1	Drop — not useful
-product_name	1850	Too many — consider grouping or dropping
+# Example Impact:
+Column	         Unique Values	          Action
+segment	            3 One-hot encode     good for modeling
+profit	            7287 Numerical       use for regression
+country           	1 Drop               not useful
+product_name	    1850 Too many        consider grouping or dropping
 
-💡 Summary
+# Summary
 Finding unique values helps you clean, understand, and prepare your dataset effectively. It’s a quick way to:
 
 Spot irrelevant or problematic columns
@@ -160,7 +144,7 @@ Choose the right encoding or modeling strategy
 
 Avoid overfitting or processing inefficiency
 
-7. Univariate Analysis
+# 7. Univariate Analysis
 
 Categorical
 
@@ -175,7 +159,7 @@ sns.histplot(df['sales'], bins=30, kde=True)
 plt.title("Sales Distribution")
 plt.show()
 
-8. Bivariate Analysis
+# 8. Bivariate Analysis
 
 Sales vs Profit 
 
@@ -192,14 +176,14 @@ These are your star products or categories.
 
 Typically, Technology often falls here — high demand, high margin.
 
-✅ Action: Invest more, expand offerings, promote.
+Action: Invest more, expand offerings, promote.
 
 2. High Sales but Low or Negative Profit (Lower Right Quadrant)
 These products are selling well but not profitable.
 
 Common in Furniture (due to heavy shipping cost or discounting).
 
-⚠️ Action:
+Action:
 
 Review pricing, shipping costs, and discounts.
 
@@ -212,7 +196,7 @@ These are high-margin but low-volume products.
 
 Could be premium or niche items.
 
-🧠 Action:
+Action:
 
 Increase awareness or target marketing to boost sales.
 
@@ -221,13 +205,13 @@ Explore why they’re not selling more.
 4. Low Sales and Low Profit (Bottom Left Quadrant)
 These are your underperformers — rarely sold and low profit.
 
-❌ Action:
+Action:
 
 Consider phasing out these items.
 
 Free up inventory and marketing focus.
 
-🧠 Example Summary for Report or Interview
+## Summary 
 "The scatter plot comparing sales to profit across categories shows that Technology products tend to be both high in sales and profitability, making them key revenue drivers. In contrast, some Furniture items show strong sales but negative profit, likely due to discounting or high logistics costs. These insights suggest we should reassess pricing strategies and potentially rebalance our product portfolio."
 
 
@@ -306,18 +290,16 @@ axs[2].set_title('Profit Distribution')
 
 plt.tight_layout()
 plt.show()
-✅ 2. Boxplots for Outliers in Sales, Discount, Profit
-python
-Copy
-Edit
+
+2. Boxplots for Outliers in Sales, Discount, Profit
+
 plt.figure(figsize=(12, 5))
 sns.boxplot(data=df[['sales', 'discount', 'profit']])
 plt.title("Boxplot of Sales, Discount, and Profit")
 plt.show()
-✅ 3. Average Sales and Profit per Country (Bar Plot)
-python
-Copy
-Edit
+
+ 3. Average Sales and Profit per Country (Bar Plot)
+
 # Group by country
 country_avg = df.groupby('Country')[['Sales', 'Profit']].mean().sort_values('Sales', ascending=False)
 
@@ -329,21 +311,14 @@ plt.xlabel("Country")
 plt.xticks(rotation=45)
 plt.tight_layout()
 plt.show()
-✅ 4. Heatmap of Correlation Between Sales, Discount, and Profit
-python
-Copy
-Edit
+ 4. Heatmap of Correlation Between Sales, Discount, and Profit
+
 plt.figure(figsize=(6,4))
 sns.heatmap(df[['Sales', 'Discount', 'Profit']].corr(), annot=True, cmap='coolwarm', linewidths=0.5)
 plt.title("Correlation Heatmap")
 plt.show()
 
-
-
-
-\########3 for changing date in to date time format, covert date column 
-
-
+######## for changing date in to date time format, covert date column 
 
 df\['order\_date'] = pd.to\_datetime(df\['order\_date'])
 
@@ -351,7 +326,7 @@ df\['ship\_date'] = pd.to\_datetime(df\['ship\_date'])
 
 
 
-\######### create new columns
+######### create new columns
 
 
 
@@ -415,55 +390,29 @@ Total Sales: 2297200.8603000003
 
 in other words 
 
-&nbsp;    "Approximately 2.3 million dollars in total sales."
-
-
-
-✅ "Over 2.29 million dollars in total sales."
-
-
-
-✅ "Nearly 2.3 million dollars in total sales."
-
-
+"Approximately 2.3 million dollars in total sales."
+"Over 2.29 million dollars in total sales."
+"Nearly 2.3 million dollars in total sales."
 
 >>> print("Total Profit:", df\['profit'].sum())
 
 Total Profit: 286397.0217
 
-
-
 $286,397.02 →
 
 Two hundred eighty-six thousand, three hundred ninety-seven dollars and two cents
 
-
-
-✅ "Over a quarter million dollars in profit"
+"Over a quarter million dollars in profit"
 
 (since $286,397 is more than $250,000)
 
+"Approximately 286 thousand dollars in profit"
 
-
-✅ "Approximately 286 thousand dollars in profit"
-
-
-
-✅ "Just under 300 thousand dollars in profit"
-
-
-
-
-
-
+"Just under 300 thousand dollars in profit"
 
 >>> print("Average Discount:", df\['discount'].mean())
 
-
-
 Average Discount: 0.15620272163297977
-
-
 
 So, the average discount offered in your dataset is approximately:
 
@@ -563,8 +512,6 @@ Helps compare profitability across time, categories, regions, etc.
 
 The Superstore data shows total sales of $2,297,200.86 and a total profit of $286,397.02, with an average discount of 15% applied across transactions. This means the company earns approximately 12.46% profit on each dollar of sales, after considering costs and discounts. While discounts may be helping to increase sales volume, they also impact profit margins. Therefore, it’s important for the business to analyze which products or segments respond best to discounts and where profitability can be improved without hurting sales.
 
-&nbsp;
-
 
 
 OR
@@ -591,7 +538,8 @@ plt.title("Correlation Heatmap")
 
 plt.show()
 
-&nbsp;Correlation Heatmap Insights
+
+Correlation Heatmap Insights
 
 Sales and Profit (Correlation: 0.48)
 
@@ -660,8 +608,7 @@ Discount and Quantity (Correlation: 0.0086)
 The negligible correlation suggests that offering discounts does not meaningfully influence the number of items sold.
 
 
-
-📌 Conclusion
+ Conclusion
 
 Focus on optimizing high-profit products, not just increasing quantity sold.
 
@@ -699,19 +646,19 @@ line graphs
 
 
 
-📅 X-Axis:
+ X-Axis:
 
 Time — specifically order dates grouped by month from 2014 to 2017
 
 
 
-💰 Y-Axis:
+ Y-Axis:
 
 Amount (in currency): it represents both Sales and Profit
 
 
 
-📊 Lines:
+ Lines:
 
 Blue Line (Sales): Total monthly sales amount
 
@@ -721,7 +668,7 @@ Orange Line (Profit): Total monthly profit
 
 
 
-🔍 Insights from the Graph
+Insights from the Graph
 
 Sales have seasonal spikes:
 
@@ -771,7 +718,7 @@ These months should be analyzed for profitability, not just sales volume.
 
 
 
-✅ Summary
+Summary
 
 Observation	Insight
 
@@ -803,17 +750,17 @@ plt.show()
 
 $$$$$$$ Results 
 
-📊 Sales and Profit by Region Analysis
+ Sales and Profit by Region Analysis
 
-📈 Chart Overview:
+ Chart Overview:
 
 This grouped bar chart compares total sales and total profit across four regions: West, East, Central, and South. Sales are represented by blue bars, and profit by orange bars.
 
 
 
-🧠 Key Insights:
+Key Insights:
 
-🏆 West Region Leads in Sales and Profit
+West Region Leads in Sales and Profit
 
 
 
@@ -824,8 +771,7 @@ The West region has the highest sales (~$725,000) and also the highest profit (~
 It is the strongest-performing region overall.
 
 
-
-📍 East Region Performs Well
+ East Region Performs Well
 
 
 
@@ -837,7 +783,7 @@ This region still shows healthy profitability.
 
 
 
-📉 Central Region: High Sales, Low Profit
+ Central Region: High Sales, Low Profit
 
 
 
@@ -849,11 +795,11 @@ This indicates low margins or higher costs — possibly due to discounts or inef
 
 
 
-🔍 Needs attention for profit optimization.
+ Needs attention for profit optimization.
 
 
 
-⬇️ South Region: Lowest in Sales, Low Profit
+South Region: Lowest in Sales, Low Profit
 
 
 
@@ -865,13 +811,13 @@ Although its profit looks similar to Central, it performs better in profit-to-sa
 
 
 
-📌 Recommendations:
+ Recommendations:
 
-✅ Focus on scaling operations in West and East, where both revenue and profit are strong.
+Focus on scaling operations in West and East, where both revenue and profit are strong.
 
 
 
-⚠️ Investigate Central region’s low profitability:
+Investigate Central region’s low profitability:
 
 
 
@@ -879,7 +825,7 @@ Review discounting strategies, product mix, and operational costs.
 
 
 
-💡 Explore growth opportunities in the South:
+Explore growth opportunities in the South:
 
 
 
